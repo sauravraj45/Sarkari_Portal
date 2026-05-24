@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563EB;
+  --navy: #0F172A;
+  --accent: #14B8A6;
+  --bg: #F8FAFC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+
+/* Ticker animation */
+@keyframes ticker {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-content {
+  display: inline-block;
+  animation: ticker 32s linear infinite;
+}
+
+/* Section link hover */
+.section-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: background 0.15s;
+  text-decoration: none;
+  color: #1E40AF;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.section-link:hover {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+.section-link:hover .link-text {
+  text-decoration: underline;
+}
+
+/* Section card header border */
+.section-header {
+  border-left: 3px solid #2563EB;
+  padding-left: 10px;
+}
+
+/* Detail table */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.detail-table th {
+  background: #EFF6FF;
+  color: #1E40AF;
+  font-weight: 600;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid #BFDBFE;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.detail-table td {
+  padding: 8px 12px;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  vertical-align: top;
+}
+.detail-table tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+}
